@@ -1,2 +1,1 @@
-import {json} from '../lib/ai.js';
-export default {fetch:()=>json({live:!!process.env.OPENAI_API_KEY})};
+export default function handler(req,res){res.setHeader("Cache-Control","no-store");return res.status(200).json({live:!!process.env.OPENAI_API_KEY});}
